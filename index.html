@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Конвертер цветовых моделей: XYZ ↔ LAB ↔ HLS</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Конвертер цветовых моделей</h1>
+        <h2>XYZ ↔ LAB ↔ HLS</h2>
+        
+        <div class="settings">
+            <label>
+                Стандарт освещения:
+                <select id="whitePoint">
+                    <option value="D65">D65 (средний дневной свет)</option>
+                    <option value="D50">D50 (теплый дневной свет)</option>
+                    <option value="E">E (равноэнергетический)</option>
+                </select>
+            </label>
+        </div>
+        
+        <div class="color-picker-section">
+            <label for="color-picker">Выберите цвет из палитры:</label>
+            <input type="color" id="color-picker" value="#ffffff">
+        </div>
+        
+        <div class="color-model">
+            <h2>XYZ</h2>
+            <div class="slider-group">
+                <label>X: <input type="number" id="x-input" min="0" max="100" step="0.01"></label>
+                <div class="slider-container">
+                    <input type="range" id="x-slider" min="0" max="100" step="0.01">
+                </div>
+            </div>
+            <div class="slider-group">
+                <label>Y: <input type="number" id="y-input" min="0" max="100" step="0.01"></label>
+                <div class="slider-container">
+                    <input type="range" id="y-slider" min="0" max="100" step="0.01">
+                </div>
+            </div>
+            <div class="slider-group">
+                <label>Z: <input type="number" id="z-input" min="0" max="100" step="0.01"></label>
+                <div class="slider-container">
+                    <input type="range" id="z-slider" min="0" max="100" step="0.01">
+                </div>
+            </div>
+        </div>
+        
+        <div class="color-model">
+            <h2>LAB</h2>
+            <div class="slider-group">
+                <label>L: <input type="number" id="l-input" min="0" max="100" step="0.1"></label>
+                <div class="slider-container">
+                    <input type="range" id="l-slider" min="0" max="100" step="0.1">
+                </div>
+            </div>
+            <div class="slider-group">
+                <label>a: <input type="number" id="a-input" min="-128" max="127" step="0.1"></label>
+                <div class="slider-container">
+                    <input type="range" id="a-slider" min="-128" max="127" step="0.1">
+                </div>
+            </div>
+            <div class="slider-group">
+                <label>b: <input type="number" id="b-input" min="-128" max="127" step="0.1"></label>
+                <div class="slider-container">
+                    <input type="range" id="b-slider" min="-128" max="127" step="0.1">
+                </div>
+            </div>
+        </div>
+        
+        <div class="color-model">
+            <h2>HLS</h2>
+            <div class="slider-group">
+                <label>H: <input type="number" id="h-input" min="0" max="360"></label>
+                <div class="slider-container">
+                    <input type="range" id="h-slider" min="0" max="360">
+                </div>
+            </div>
+            <div class="slider-group">
+                <label>L: <input type="number" id="l-input2" min="0" max="100"></label>
+                <div class="slider-container">
+                    <input type="range" id="l-slider2" min="0" max="100">
+                </div>
+            </div>
+            <div class="slider-group">
+                <label>S: <input type="number" id="s-input" min="0" max="100"></label>
+                <div class="slider-container">
+                    <input type="range" id="s-slider" min="0" max="100">
+                </div>
+            </div>
+        </div>
+        
+        <div id="color-preview" class="color-preview"></div>
+        
+        <div id="warning" class="warning" style="display: none;"></div>
+    </div>
+    
+    <script src="js/model.js"></script>
+    <script src="js/viewmodel.js"></script>
+    <script src="js/view.js"></script>
+</body>
+</html>
