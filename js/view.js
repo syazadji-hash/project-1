@@ -2,6 +2,11 @@ class ColorView {
     constructor(viewModel) {
         this.vm = viewModel;
         
+        if (!document.getElementById('x-slider')) {
+            console.error("DOM elements not found! Check if HTML is loaded before JS.");
+            return;
+        }
+        
         this.elements = {
             xSlider: document.getElementById('x-slider'),
             ySlider: document.getElementById('y-slider'),
@@ -25,10 +30,8 @@ class ColorView {
             sInput: document.getElementById('s-input'),
             
             whitePoint: document.getElementById('whitePoint'),
-            
             colorPreview: document.getElementById('color-preview'),
             warning: document.getElementById('warning'),
-            
             colorPicker: document.getElementById('color-picker')
         };
         
@@ -38,149 +41,94 @@ class ColorView {
     init() {
         this.bindEvents();
         this.vm.subscribe((state) => this.updateUI(state));
+        console.log("ColorView initialized successfully!");
     }
     
     bindEvents() {
-        this.elements.xSlider.addEventListener('input', (e) => {
+        const self = this;
+        
+        // XYZ
+        this.elements.xSlider.addEventListener('input', function(e) {
             const x = parseFloat(e.target.value);
-            const y = parseFloat(this.elements.ySlider.value);
-            const z = parseFloat(this.elements.zSlider.value);
-            this.vm.setXYZ(x, y, z);
+            const y = parseFloat(self.elements.ySlider.value);
+            const z = parseFloat(self.elements.zSlider.value);
+            self.vm.setXYZ(x, y, z);
         });
         
-        this.elements.ySlider.addEventListener('input', (e) => {
-            const x = parseFloat(this.elements.xSlider.value);
+        this.elements.ySlider.addEventListener('input', function(e) {
+            const x = parseFloat(self.elements.xSlider.value);
             const y = parseFloat(e.target.value);
-            const z = parseFloat(this.elements.zSlider.value);
-            this.vm.setXYZ(x, y, z);
+            const z = parseFloat(self.elements.zSlider.value);
+            self.vm.setXYZ(x, y, z);
         });
         
-        this.elements.zSlider.addEventListener('input', (e) => {
-            const x = parseFloat(this.elements.xSlider.value);
-            const y = parseFloat(this.elements.ySlider.value);
+        this.elements.zSlider.addEventListener('input', function(e) {
+            const x = parseFloat(self.elements.xSlider.value);
+            const y = parseFloat(self.elements.ySlider.value);
             const z = parseFloat(e.target.value);
-            this.vm.setXYZ(x, y, z);
+            self.vm.setXYZ(x, y, z);
         });
         
-        this.elements.xInput.addEventListener('change', (e) => {
-            const x = parseFloat(e.target.value);
-            const y = parseFloat(this.elements.yInput.value);
-            const z = parseFloat(this.elements.zInput.value);
-            this.vm.setXYZ(x, y, z);
-        });
-        
-        this.elements.yInput.addEventListener('change', (e) => {
-            const x = parseFloat(this.elements.xInput.value);
-            const y = parseFloat(e.target.value);
-            const z = parseFloat(this.elements.zInput.value);
-            this.vm.setXYZ(x, y, z);
-        });
-        
-        this.elements.zInput.addEventListener('change', (e) => {
-            const x = parseFloat(this.elements.xInput.value);
-            const y = parseFloat(this.elements.yInput.value);
-            const z = parseFloat(e.target.value);
-            this.vm.setXYZ(x, y, z);
-        });
-        
-        // LAB слайдеры
-        this.elements.lSlider.addEventListener('input', (e) => {
+        // LAB
+        this.elements.lSlider.addEventListener('input', function(e) {
             const L = parseFloat(e.target.value);
-            const a = parseFloat(this.elements.aSlider.value);
-            const b = parseFloat(this.elements.bSlider.value);
-            this.vm.setLAB(L, a, b);
+            const a = parseFloat(self.elements.aSlider.value);
+            const b = parseFloat(self.elements.bSlider.value);
+            self.vm.setLAB(L, a, b);
         });
         
-        this.elements.aSlider.addEventListener('input', (e) => {
-            const L = parseFloat(this.elements.lSlider.value);
+        this.elements.aSlider.addEventListener('input', function(e) {
+            const L = parseFloat(self.elements.lSlider.value);
             const a = parseFloat(e.target.value);
-            const b = parseFloat(this.elements.bSlider.value);
-            this.vm.setLAB(L, a, b);
+            const b = parseFloat(self.elements.bSlider.value);
+            self.vm.setLAB(L, a, b);
         });
         
-        this.elements.bSlider.addEventListener('input', (e) => {
-            const L = parseFloat(this.elements.lSlider.value);
-            const a = parseFloat(this.elements.aSlider.value);
+        this.elements.bSlider.addEventListener('input', function(e) {
+            const L = parseFloat(self.elements.lSlider.value);
+            const a = parseFloat(self.elements.aSlider.value);
             const b = parseFloat(e.target.value);
-            this.vm.setLAB(L, a, b);
+            self.vm.setLAB(L, a, b);
         });
         
-        this.elements.lInput.addEventListener('change', (e) => {
-            const L = parseFloat(e.target.value);
-            const a = parseFloat(this.elements.aInput.value);
-            const b = parseFloat(this.elements.bInput.value);
-            this.vm.setLAB(L, a, b);
-        });
-        
-        this.elements.aInput.addEventListener('change', (e) => {
-            const L = parseFloat(this.elements.lInput.value);
-            const a = parseFloat(e.target.value);
-            const b = parseFloat(this.elements.bInput.value);
-            this.vm.setLAB(L, a, b);
-        });
-        
-        this.elements.bInput.addEventListener('change', (e) => {
-            const L = parseFloat(this.elements.lInput.value);
-            const a = parseFloat(this.elements.aInput.value);
-            const b = parseFloat(e.target.value);
-            this.vm.setLAB(L, a, b);
-        });
-        
-        this.elements.hSlider.addEventListener('input', (e) => {
+        // HLS
+        this.elements.hSlider.addEventListener('input', function(e) {
             const h = parseFloat(e.target.value);
-            const l = parseFloat(this.elements.lSlider2.value);
-            const s = parseFloat(this.elements.sSlider.value);
-            this.vm.setHLS(h, l, s);
+            const l = parseFloat(self.elements.lSlider2.value);
+            const s = parseFloat(self.elements.sSlider.value);
+            self.vm.setHLS(h, l, s);
         });
         
-        this.elements.lSlider2.addEventListener('input', (e) => {
-            const h = parseFloat(this.elements.hSlider.value);
+        this.elements.lSlider2.addEventListener('input', function(e) {
+            const h = parseFloat(self.elements.hSlider.value);
             const l = parseFloat(e.target.value);
-            const s = parseFloat(this.elements.sSlider.value);
-            this.vm.setHLS(h, l, s);
+            const s = parseFloat(self.elements.sSlider.value);
+            self.vm.setHLS(h, l, s);
         });
         
-        this.elements.sSlider.addEventListener('input', (e) => {
-            const h = parseFloat(this.elements.hSlider.value);
-            const l = parseFloat(this.elements.lSlider2.value);
+        this.elements.sSlider.addEventListener('input', function(e) {
+            const h = parseFloat(self.elements.hSlider.value);
+            const l = parseFloat(self.elements.lSlider2.value);
             const s = parseFloat(e.target.value);
-            this.vm.setHLS(h, l, s);
+            self.vm.setHLS(h, l, s);
         });
         
-        this.elements.hInput.addEventListener('change', (e) => {
-            const h = parseFloat(e.target.value);
-            const l = parseFloat(this.elements.lInput2.value);
-            const s = parseFloat(this.elements.sInput.value);
-            this.vm.setHLS(h, l, s);
+        // White point
+        this.elements.whitePoint.addEventListener('change', function(e) {
+            self.vm.setWhitePoint(e.target.value);
         });
         
-        this.elements.lInput2.addEventListener('change', (e) => {
-            const h = parseFloat(this.elements.hInput.value);
-            const l = parseFloat(e.target.value);
-            const s = parseFloat(this.elements.sInput.value);
-            this.vm.setHLS(h, l, s);
-        });
-        
-        this.elements.sInput.addEventListener('change', (e) => {
-            const h = parseFloat(this.elements.hInput.value);
-            const l = parseFloat(this.elements.lInput2.value);
-            const s = parseFloat(e.target.value);
-            this.vm.setHLS(h, l, s);
-        });
-        
-        this.elements.whitePoint.addEventListener('change', (e) => {
-            this.vm.setWhitePoint(e.target.value);
-        });
-        
-        this.elements.colorPicker.addEventListener('input', (e) => {
+        // Color picker
+        this.elements.colorPicker.addEventListener('input', function(e) {
             const hex = e.target.value;
-            const rgb = this.hexToRgb(hex);
+            const rgb = self.hexToRgb(hex);
             const xyz = ColorModel.rgbToXyz(rgb.r, rgb.g, rgb.b);
-            this.vm.setXYZ(xyz.x, xyz.y, xyz.z);
+            self.vm.setXYZ(xyz.x, xyz.y, xyz.z);
         });
     }
     
     updateUI(state) {
+        // XYZ
         this.elements.xSlider.value = state.xyz.x.toFixed(2);
         this.elements.ySlider.value = state.xyz.y.toFixed(2);
         this.elements.zSlider.value = state.xyz.z.toFixed(2);
@@ -188,6 +136,7 @@ class ColorView {
         this.elements.yInput.value = state.xyz.y.toFixed(2);
         this.elements.zInput.value = state.xyz.z.toFixed(2);
         
+        // LAB
         this.elements.lSlider.value = state.lab.L.toFixed(1);
         this.elements.aSlider.value = state.lab.a.toFixed(1);
         this.elements.bSlider.value = state.lab.b.toFixed(1);
@@ -195,6 +144,7 @@ class ColorView {
         this.elements.aInput.value = state.lab.a.toFixed(1);
         this.elements.bInput.value = state.lab.b.toFixed(1);
         
+        // HLS
         this.elements.hSlider.value = state.hls.h;
         this.elements.lSlider2.value = state.hls.l;
         this.elements.sSlider.value = state.hls.s;
@@ -202,14 +152,17 @@ class ColorView {
         this.elements.lInput2.value = state.hls.l;
         this.elements.sInput.value = state.hls.s;
         
+        // Preview
         const rgb = ColorModel.convertXyzToRgb(state.xyz.x, state.xyz.y, state.xyz.z);
         const r = Math.max(0, Math.min(255, rgb.r));
         const g = Math.max(0, Math.min(255, rgb.g));
         const b = Math.max(0, Math.min(255, rgb.b));
         this.elements.colorPreview.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
         
+        // Color picker
         this.elements.colorPicker.value = this.rgbToHex(r, g, b);
         
+        // Warning
         if (state.warning) {
             this.elements.warning.textContent = state.warning;
             this.elements.warning.style.display = 'block';
@@ -217,30 +170,31 @@ class ColorView {
             this.elements.warning.style.display = 'none';
         }
         
+        // Gradients
         this.updateHlsGradients(state.hls);
     }
     
     updateHlsGradients(hls) {
-        const hueGradient = 'linear-gradient(to right, ' +
-            'hsl(0, ' + hls.s + '%, ' + hls.l + '%), ' +
-            'hsl(60, ' + hls.s + '%, ' + hls.l + '%), ' +
-            'hsl(120, ' + hls.s + '%, ' + hls.l + '%), ' +
-            'hsl(180, ' + hls.s + '%, ' + hls.l + '%), ' +
-            'hsl(240, ' + hls.s + '%, ' + hls.l + '%), ' +
-            'hsl(300, ' + hls.s + '%, ' + hls.l + '%), ' +
-            'hsl(360, ' + hls.s + '%, ' + hls.l + '%))';
+        const hueGradient = `linear-gradient(to right, 
+            hsl(0, ${hls.s}%, ${hls.l}%), 
+            hsl(60, ${hls.s}%, ${hls.l}%), 
+            hsl(120, ${hls.s}%, ${hls.l}%), 
+            hsl(180, ${hls.s}%, ${hls.l}%), 
+            hsl(240, ${hls.s}%, ${hls.l}%), 
+            hsl(300, ${hls.s}%, ${hls.l}%), 
+            hsl(360, ${hls.s}%, ${hls.l}%))`;
         this.elements.hSlider.style.background = hueGradient;
         
         this.elements.lSlider2.style.background = 
-            `linear-gradient(to right, ` +
-            `hsl(${hls.h}, ${hls.s}%, 0%), ` +
-            `hsl(${hls.h}, ${hls.s}%, 50%), ` +
-            `hsl(${hls.h}, ${hls.s}%, 100%))`;
+            `linear-gradient(to right, 
+            hsl(${hls.h}, ${hls.s}%, 0%), 
+            hsl(${hls.h}, ${hls.s}%, 50%), 
+            hsl(${hls.h}, ${hls.s}%, 100%))`;
         
         this.elements.sSlider.style.background = 
-            `linear-gradient(to right, ` +
-            `hsl(${hls.h}, 0%, ${hls.l}%), ` +
-            `hsl(${hls.h}, 100%, ${hls.l}%))`;
+            `linear-gradient(to right, 
+            hsl(${hls.h}, 0%, ${hls.l}%), 
+            hsl(${hls.h}, 100%, ${hls.l}%))`;
     }
     
     hexToRgb(hex) {
@@ -260,7 +214,14 @@ class ColorView {
     }
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-    const viewModel = new ColorViewModel();
-    const view = new ColorView(viewModel);
+// Инициализация
+document.addEventListener('DOMContentLoaded', function() {
+    console.log("DOM loaded, initializing...");
+    try {
+        const viewModel = new ColorViewModel();
+        const view = new ColorView(viewModel);
+        console.log("Application initialized successfully!");
+    } catch (e) {
+        console.error("Initialization error:", e);
+    }
 });
