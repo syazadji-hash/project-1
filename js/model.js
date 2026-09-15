@@ -1,4 +1,3 @@
-// ==================== КОНСТАНТЫ ====================
 const WHITE_POINTS = {
     D65: { x: 95.047, y: 100.000, z: 108.883 },
     D50: { x: 96.422, y: 100.000, z: 82.521 },
@@ -15,7 +14,6 @@ function getWhitePoint() {
     return WHITE_POINTS[currentWhitePoint];
 }
 
-// ==================== ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ ====================
 function F_xyz_lab(x) {
     const delta = 0.008856;
     if (x > delta) {
@@ -27,7 +25,7 @@ function F_xyz_lab(x) {
 
 function F_lab_xyz(x) {
     const delta = 0.008856;
-    const delta_cuberoot = 0.20689; // Math.pow(delta, 1/3)
+    const delta_cuberoot = 0.20689; 
     if (x > delta_cuberoot) {
         return Math.pow(x, 3);
     } else {
@@ -54,7 +52,6 @@ function F_xyz_rgb(x) {
     }
 }
 
-// ==================== RGB ↔ XYZ ====================
 function rgbToXyz(r, g, b) {
     const rn = r / 255;
     const gn = g / 255;
@@ -88,7 +85,6 @@ function xyzToRgb(x, y, z) {
     };
 }
 
-// ==================== XYZ ↔ LAB ====================
 function xyzToLab(x, y, z) {
     const wp = getWhitePoint();
     
@@ -121,7 +117,6 @@ function labToXyz(L, a, b) {
     return { x: X, y: Y, z: Z };
 }
 
-// ==================== RGB ↔ HLS ====================
 function rgbToHls(r, g, b) {
     const rn = r / 255;
     const gn = g / 255;
@@ -200,7 +195,6 @@ function hlsToRgb(h, l, s) {
     };
 }
 
-// ==================== ОСНОВНЫЕ ФУНКЦИИ КОНВЕРТАЦИИ ====================
 function convertXyzToLab(x, y, z) {
     return xyzToLab(x, y, z);
 }
@@ -244,7 +238,6 @@ function convertXyzToRgb(x, y, z) {
     return xyzToRgb(x, y, z);
 }
 
-// ==================== ЭКСПОРТ ====================
 window.ColorModel = {
     setWhitePoint: setWhitePoint,
     getWhitePoint: getWhitePoint,

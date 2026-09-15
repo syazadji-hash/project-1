@@ -142,7 +142,6 @@ input[type="range"]::-moz-range-thumb {
     box-shadow: 0 2px 5px rgba(0,0,0,0.3);
 }
 
-/* Специфичные градиенты для HLS */
 #h-slider {
     background: linear-gradient(to right, 
         hsl(0, 100%, 50%), 

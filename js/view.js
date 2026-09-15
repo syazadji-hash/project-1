@@ -47,7 +47,6 @@ class ColorView {
     bindEvents() {
         const self = this;
         
-        // XYZ
         this.elements.xSlider.addEventListener('input', function(e) {
             const x = parseFloat(e.target.value);
             const y = parseFloat(self.elements.ySlider.value);
@@ -69,7 +68,6 @@ class ColorView {
             self.vm.setXYZ(x, y, z);
         });
         
-        // LAB
         this.elements.lSlider.addEventListener('input', function(e) {
             const L = parseFloat(e.target.value);
             const a = parseFloat(self.elements.aSlider.value);
@@ -91,7 +89,6 @@ class ColorView {
             self.vm.setLAB(L, a, b);
         });
         
-        // HLS
         this.elements.hSlider.addEventListener('input', function(e) {
             const h = parseFloat(e.target.value);
             const l = parseFloat(self.elements.lSlider2.value);
@@ -113,12 +110,10 @@ class ColorView {
             self.vm.setHLS(h, l, s);
         });
         
-        // White point
         this.elements.whitePoint.addEventListener('change', function(e) {
             self.vm.setWhitePoint(e.target.value);
         });
         
-        // Color picker
         this.elements.colorPicker.addEventListener('input', function(e) {
             const hex = e.target.value;
             const rgb = self.hexToRgb(hex);
@@ -128,7 +123,6 @@ class ColorView {
     }
     
     updateUI(state) {
-        // XYZ
         this.elements.xSlider.value = state.xyz.x.toFixed(2);
         this.elements.ySlider.value = state.xyz.y.toFixed(2);
         this.elements.zSlider.value = state.xyz.z.toFixed(2);
@@ -136,7 +130,6 @@ class ColorView {
         this.elements.yInput.value = state.xyz.y.toFixed(2);
         this.elements.zInput.value = state.xyz.z.toFixed(2);
         
-        // LAB
         this.elements.lSlider.value = state.lab.L.toFixed(1);
         this.elements.aSlider.value = state.lab.a.toFixed(1);
         this.elements.bSlider.value = state.lab.b.toFixed(1);
@@ -144,7 +137,6 @@ class ColorView {
         this.elements.aInput.value = state.lab.a.toFixed(1);
         this.elements.bInput.value = state.lab.b.toFixed(1);
         
-        // HLS
         this.elements.hSlider.value = state.hls.h;
         this.elements.lSlider2.value = state.hls.l;
         this.elements.sSlider.value = state.hls.s;
@@ -152,17 +144,14 @@ class ColorView {
         this.elements.lInput2.value = state.hls.l;
         this.elements.sInput.value = state.hls.s;
         
-        // Preview
         const rgb = ColorModel.convertXyzToRgb(state.xyz.x, state.xyz.y, state.xyz.z);
         const r = Math.max(0, Math.min(255, rgb.r));
         const g = Math.max(0, Math.min(255, rgb.g));
         const b = Math.max(0, Math.min(255, rgb.b));
         this.elements.colorPreview.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
         
-        // Color picker
         this.elements.colorPicker.value = this.rgbToHex(r, g, b);
         
-        // Warning
         if (state.warning) {
             this.elements.warning.textContent = state.warning;
             this.elements.warning.style.display = 'block';
@@ -170,7 +159,6 @@ class ColorView {
             this.elements.warning.style.display = 'none';
         }
         
-        // Gradients
         this.updateHlsGradients(state.hls);
     }
     
@@ -214,7 +202,6 @@ class ColorView {
     }
 }
 
-// Инициализация
 document.addEventListener('DOMContentLoaded', function() {
     console.log("DOM loaded, initializing...");
     try {
