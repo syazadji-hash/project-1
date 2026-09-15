@@ -108,7 +108,6 @@ function hueToRgb(t1, t2, hue) {
     if (hue < 0) hue += 1;
     if (hue > 1) hue -= 1;
     
-    // ИСПРАВЛЕНО: правильные формулы
     if (6 * hue < 1) return t1 + (t2 - t1) * 6 * hue;
     if (2 * hue < 1) return t2;
     if (3 * hue < 2) return t1 + (t2 - t1) * (2/3 - hue) * 6;
